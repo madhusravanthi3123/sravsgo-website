@@ -2,7 +2,7 @@
 // WEGO STYLE: Home ?from=&to=&date= -> Auto Search -> Directly /flights/results
 // REAL Airports from Supabase public.airports - No Mock
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useFlightBookingStore } from '@/lib/flight-booking-store';
 import { FlightJourneyType, FlightCabinClass } from '@/types/flight';
@@ -17,7 +17,7 @@ function extractCode(v: string) {
   return t.slice(0, 3);
 }
 
-export default function FlightsPage() {
+function FlightsInner() {
   const router = useRouter();
   const params = useSearchParams();
   const { searchFlights, isSearching, searchError } = useFlightBookingStore();
@@ -53,7 +53,6 @@ export default function FlightsPage() {
     setTodayStr(t.toISOString().split('T')[0]);
   }, []);
 
-  // WEGO AUTO SEARCH - If Home sent ?from=&to=&date= -> Search Immediately -> Go Results
   useEffect(() => {
     const load = async () => {
       const f = params.get('from'); const t = params.get('to');
@@ -227,5 +226,13 @@ export default function FlightsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function FlightsPage() {
+  return (
+    <Suspense>
+      <FlightsInner />
+    </Suspense>
   );
 }

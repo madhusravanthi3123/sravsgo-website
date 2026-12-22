@@ -1,6 +1,6 @@
 // SravsGo OWN Design - Purple + Orange - FIXED: Filters Sticky + Date Strip + Simple Fare Popup (Only 3)
 'use client';
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useFlightBookingStore } from '@/lib/flight-booking-store';
 import { FlightJourneyType } from '@/types/flight';
@@ -14,7 +14,7 @@ function stopsLabel(s: number) { return s <= 0 ? 'Direct' : s === 1 ? '1 Stop' :
 const INDIAN = ['HYD','DEL','BOM','BLR','MAA','CCU','COK','TRV','IXM','VGA','VTZ','AMD','PNQ','GOI','JAI','LKO'];
 function extractCode(v: string) { const m = v.match(/\(([A-Z]{3})\)/); if (m) return m[1]; const t = v.trim().toUpperCase(); if (/^[A-Z]{3}$/.test(t)) return t; return t.slice(0, 3); }
 
-export default function ResultsPage() {
+function ResultsInner() {
   const router = useRouter();
   const params = useSearchParams();
   const { offers, lastSearchRequest, selectOffer, searchFlights, isSearching, searchError } = useFlightBookingStore();
@@ -202,5 +202,13 @@ export default function ResultsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ResultsPage() {
+  return (
+    <Suspense>
+      <ResultsInner />
+    </Suspense>
   );
 }
