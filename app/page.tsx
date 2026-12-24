@@ -74,7 +74,7 @@ export default function HomePage() {
       <div className="relative bg-cover bg-[center_top] pb-10 min-h-[520px] overflow-hidden" style={{ backgroundImage: "url('/hero-bg.jpg?v=5')" }}>
         <div className="absolute inset-0 bg-transparent"></div>
         <header className="relative max-w-7xl mx-auto px-6 py-4 flex items-center justify-between text-[#1C1B1F]">
-          <Link href="/"><img src="/logo.png" alt="SravsGo Logo" className="h-20 md:h-24 w-auto object-contain drop-shadow-lg scale-106" /></Link>
+          <Link href="/"><img src="/logo.png" alt="SravsGo Logo" loading="eager" fetchPriority="high" decoding="async" className="h-20 md:h-24 w-auto object-contain drop-shadow-lg scale-106" /></Link>
           <div className="flex items-center gap-5 text-sm font-semibold">
             <Link href="/support">Support</Link>
             <Link href="/my-trips">My Trips</Link>
@@ -150,7 +150,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
           {destinations.map((d) => (
             <a key={d.name} href={`/flights/results?from=${encodeURIComponent(from)}&to=${encodeURIComponent(d.name)}&date=${date}&trip=One-way&adults=1&cabin=1`} className="group relative rounded-2xl overflow-hidden h-[220px] md:h-[260px] shadow-sm hover:shadow-xl transition">
-              <img src={d.img} alt={d.name} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+              <img src={d.img} alt={d.name} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
               <div className="absolute bottom-0 p-4 text-white"><p className="font-bold text-lg leading-none">{d.name}</p><p className="text-xs opacity-80 mt-1">{d.country}</p><p className="text-xs font-bold bg-[#FF6A00] inline-block px-2 py-1 rounded-full mt-2">From {d.price}</p></div>
               {d.badge && <span className="absolute top-3 left-3 bg-white text-xs font-bold px-2 py-1 rounded-full">{d.badge}</span>}
@@ -167,7 +167,7 @@ export default function HomePage() {
             <div className="flex gap-10 md:gap-14 items-start airline-scroll shrink-0 pr-10 md:pr-14">
               {[...airlines, ...airlines].map((a, i) => (
                 <div key={i} className="flex flex-col items-center gap-2 shrink-0 w-[120px] md:w-[140px] text-center">
-                  <img src={`https://www.gstatic.com/flights/airline_logos/70px/${a.code}.png`} alt={a.name} className="h-16 md:h-20 w-auto object-contain hover:scale-110 transition" />
+                  <img src={`https://www.gstatic.com/flights/airline_logos/70px/${a.code}.png`} alt={a.name} loading="lazy" decoding="async" className="h-16 md:h-20 w-auto object-contain hover:scale-110 transition" />
                   <span className="text-sm md:text-[15px] font-semibold text-gray-700 leading-tight">{a.name}</span>
                 </div>
               ))}
@@ -178,17 +178,17 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-6 pt-10 pb-16 bg-white">
         <div className="grid md:grid-cols-3 gap-10 md:gap-8 text-center">
           <div className="flex flex-col items-center">
-            <img src="/mascot-1.png" alt="Best Deals" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
+            <img src="/mascot-1.png" alt="Best Deals" loading="lazy" decoding="async" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
             <h3 className="font-bold text-lg md:text-xl mt-4 leading-snug">The best flight & hotel deals<br/>in the universe</h3>
             <p className="text-sm text-gray-500 mt-2">Best prices on flights & hotels - Book smart, travel more!</p>
           </div>
           <div className="flex flex-col items-center">
-            <img src="/mascot-2.png" alt="Flexible Pay" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
+            <img src="/mascot-2.png" alt="Flexible Pay" loading="lazy" decoding="async" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
             <h3 className="font-bold text-lg md:text-xl mt-4">Flexible ways to pay</h3>
             <p className="text-sm text-gray-500 mt-2">UPI, Card, KNET, Link Payment & Pay Later - Pay how you like!</p>
           </div>
           <div className="flex flex-col items-center">
-            <img src="/mascot-3.png" alt="24/7 Support" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
+            <img src="/mascot-3.png" alt="24/7 Support" loading="lazy" decoding="async" className="w-44 md:w-52 h-auto hover:scale-105 transition mix-blend-multiply" />
             <h3 className="font-bold text-lg md:text-xl mt-4 leading-snug">Support that never sleeps,<br/>we're with you 24/7</h3>
             <p className="text-sm text-gray-500 mt-2">Call / WhatsApp - +965 6612 4699 - Telugu, Hindi, English & Malayalam!</p>
           </div>
@@ -214,7 +214,7 @@ export default function HomePage() {
           <div className="relative w-full md:w-[45%] flex justify-center order-2">
             <div className="relative w-[260px] md:w-[280px] h-[520px] bg-white rounded-[42px] border-[6px] border-black shadow-2xl overflow-hidden">
               <div className="h-[58%] bg-cover bg-center relative p-4" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
-                <div className="flex justify-center"><img src="/logo.png" alt="SravsGo" className="h-14 w-auto object-contain drop-shadow-lg" /></div>
+                <div className="flex justify-center"><img src="/logo.png" alt="SravsGo" loading="lazy" decoding="async" className="h-14 w-auto object-contain drop-shadow-lg" /></div>
                 <div className="flex gap-2 mt-5">
                   <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">✈️</p><p className="text-[11px] font-bold">Flights</p></div>
                   <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">🏨</p><p className="text-[11px] font-bold">Hotels</p></div>
@@ -234,7 +234,7 @@ export default function HomePage() {
                 <div className="bg-[#7324B7] text-white text-center text-[11px] font-bold py-2 rounded-full mt-4">Book Cheapest Flights →</div>
               </div>
             </div>
-            <img src="/mascot-1.png" alt="SravsGo Mascot" className="absolute -bottom-6 -left-4 md:-left-8 w-32 md:w-40 h-auto drop-shadow-2xl z-10 mix-blend-multiply" />
+            <img src="/mascot-1.png" alt="SravsGo Mascot" loading="lazy" decoding="async" className="absolute -bottom-6 -left-4 md:-left-8 w-32 md:w-40 h-auto drop-shadow-2xl z-10 mix-blend-multiply" />
             <div className="absolute top-10 right-4 md:right-10 text-3xl">✈️</div>
           </div>
         </div>
@@ -243,7 +243,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
-              <Link href="/"><img src="/logo.png" alt="SravsGo Logo" className="h-16 w-auto object-contain" /></Link>
+              <Link href="/"><img src="/logo.png" alt="SravsGo Logo" loading="lazy" decoding="async" className="h-16 w-auto object-contain" /></Link>
               <p className="text-sm text-gray-400 mt-3 leading-relaxed">SravsGo - Built for you, by us. Flights, Hotels, Holidays, Darshan, Visa & more - All in one place.</p>
               <div className="flex gap-3 mt-4">
                 <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">📸</a>
