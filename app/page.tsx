@@ -58,19 +58,18 @@ export default function HomePage() {
   ];
 
   const destinations = [
-    { name: "Dubai", country: "United Arab Emirates", price: "₹9,999", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80", badge: "🔥 HOT" },
-    { name: "Hyderabad", country: "Telangana, India", price: "₹4,999", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80", badge: "" },
-    { name: "Kerala", country: "God's Own Country", price: "₹5,499", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80", badge: "" },
-    { name: "Bangkok", country: "Thailand", price: "₹8,999", img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80", badge: "NEW" },
-    { name: "Tbilisi", country: "Georgia", price: "₹15,999", img: "https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&q=80", badge: "" },
-    { name: "Taj Mahal", country: "Agra, India", price: "₹5,999", img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80", badge: "" },
-    { name: "Bali", country: "Indonesia", price: "₹18,999", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80", badge: "" },
-    { name: "Singapore", country: "Singapore", price: "₹14,999", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80", badge: "" },
+    { name: "Dubai", country: "United Arab Emirates", price: "â‚¹9,999", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80", badge: "ðŸ”¥ HOT" },
+    { name: "Hyderabad", country: "Telangana, India", price: "â‚¹4,999", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80", badge: "" },
+    { name: "Kerala", country: "God's Own Country", price: "â‚¹5,499", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80", badge: "" },
+    { name: "Bangkok", country: "Thailand", price: "â‚¹8,999", img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80", badge: "NEW" },
+    { name: "Tbilisi", country: "Georgia", price: "â‚¹15,999", img: "https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&q=80", badge: "" },
+    { name: "Taj Mahal", country: "Agra, India", price: "â‚¹5,999", img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80", badge: "" },
+    { name: "Bali", country: "Indonesia", price: "â‚¹18,999", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80", badge: "" },
+    { name: "Singapore", country: "Singapore", price: "â‚¹14,999", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80", badge: "" },
   ];
 
   return (
     <main className="min-h-screen bg-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');`}</style>
       <div className="relative bg-cover bg-[center_top] pb-10 min-h-[520px] overflow-hidden" style={{ backgroundImage: "url('/hero-bg.jpg?v=5')" }}>
         <div className="absolute inset-0 bg-transparent"></div>
         <header className="relative max-w-7xl mx-auto px-6 py-4 flex items-center justify-between text-[#1C1B1F]">
@@ -106,13 +105,13 @@ export default function HomePage() {
                 <div className="flex-1 p-3 relative"><p className="text-[11px] text-gray-500">From</p><input value={from} onChange={async (e) => { setFrom(e.target.value); setShowFrom(true); setFromList(await searchAirports(e.target.value)); }} onFocus={() => setShowFrom(true)} placeholder="Type Kuwait / KWI" className="w-full font-bold outline-none bg-transparent" />
                 {showFrom && fromList.length > 0 && <div className="absolute left-0 right-0 top-full bg-white border rounded-xl shadow-lg z-30 max-h-[220px] overflow-auto">{fromList.map(a => <div key={a.code} onClick={() => { setFrom(`${a.city} (${a.code})`); setShowFrom(false); }} className="p-3 cursor-pointer border-b text-left"><b className="text-[14px]">{a.city} ({a.code})</b><br /><small className="text-gray-500">{a.name} - {a.country}</small></div>)}</div>}
                 </div>
-                <button onClick={() => { const a = from; setFrom(to); setTo(a); }} className="px-3 text-xl text-[#7324B7]">⇄</button>
+                <button onClick={() => { const a = from; setFrom(to); setTo(a); }} className="px-3 text-xl text-[#7324B7]">â‡„</button>
                 <div className="flex-1 p-3 border-l relative"><p className="text-[11px] text-gray-500">To</p><input value={to} onChange={async (e) => { setTo(e.target.value); setShowTo(true); setToList(await searchAirports(e.target.value)); }} onFocus={() => setShowTo(true)} placeholder="Type Chennai / MAA" className="w-full font-bold outline-none bg-transparent" />
                 {showTo && toList.length > 0 && <div className="absolute left-0 right-0 top-full bg-white border rounded-xl shadow-lg z-30 max-h-[220px] overflow-auto">{toList.map(a => <div key={a.code} onClick={() => { setTo(`${a.city} (${a.code})`); setShowTo(false); }} className="p-3 cursor-pointer border-b text-left"><b className="text-[14px]">{a.city} ({a.code})</b><br /><small className="text-gray-500">{a.name} - {a.country}</small></div>)}</div>}
                 </div>
               </div>
               {trip === "One-way" ? (
-                <div className="border rounded-xl p-3 flex items-center justify-between"><div><p className="text-[11px] text-gray-500">Departure Date</p><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="font-bold outline-none bg-transparent" /></div><span className="text-[#FF6A00] font-bold">‹ ›</span></div>
+                <div className="border rounded-xl p-3 flex items-center justify-between"><div><p className="text-[11px] text-gray-500">Departure Date</p><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="font-bold outline-none bg-transparent" /></div><span className="text-[#FF6A00] font-bold">â€¹ â€º</span></div>
               ) : (
                 <div className="flex border rounded-xl overflow-hidden">
                   <div className="flex-1 p-3"><p className="text-[11px] text-gray-500">Departure</p><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="font-bold outline-none bg-transparent w-full" /></div>
@@ -130,22 +129,22 @@ export default function HomePage() {
       </div>
       <section className="max-w-7xl mx-auto px-6 py-10 bg-white">
         <h2 className="text-xl font-extrabold text-[#7324B7]">Plan your journey</h2>
-        <p className="text-sm text-gray-500">Everything you need in one place - Travel • Explore • Experience</p>
+        <p className="text-sm text-gray-500">Everything you need in one place - Travel â€¢ Explore â€¢ Experience</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
-          <Link href="/holidays" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#FF6A00] transition"><div className="w-11 h-11 rounded-xl bg-[#FFF1E6] flex items-center justify-center text-2xl">🏖️</div><p className="font-bold mt-3">Holidays <span className="bg-[#FFC107] text-[10px] px-2 py-0.5 rounded ml-1">HOT</span></p><p className="text-xs text-gray-500 mt-1">Curated holiday packages - Dubai, Georgia, Bali</p><p className="text-xs font-bold text-[#FF6A00] mt-3">Explore →</p></Link>
-          <Link href="/tour-guide" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">🧭</div><p className="font-bold mt-3">Tour Guide</p><p className="text-xs text-gray-500 mt-1">Local expert guides - Language, history & hidden spots</p><p className="text-xs font-bold text-[#7324B7] mt-3">Find Guide →</p></Link>
-          <Link href="/flight-tracker" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-blue-500 transition"><div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">✈️</div><p className="font-bold mt-3">Flight Tracker</p><p className="text-xs text-gray-500 mt-1">Live flight status - Delay, gate, arrival in real-time</p><p className="text-xs font-bold text-blue-600 mt-3">Track Now →</p></Link>
-          <Link href="/incredible-india" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-green-600 transition"><div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center text-2xl">🇮🇳</div><p className="font-bold mt-3">Incredible India</p><p className="text-xs text-gray-500 mt-1">Taj Mahal, Kerala, Jaipur - India tour packages</p><p className="text-xs font-bold text-green-600 mt-3">Discover →</p></Link>
-          <Link href="/visa" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">📋</div><p className="font-bold mt-3">Visa</p><p className="text-xs text-gray-500 mt-1">Tourist, visit & work visa - Fast processing</p><span className="inline-block text-[10px] bg-[#FFF1E6] text-[#FF6A00] px-2 py-0.5 rounded-full font-semibold mt-2">Coming Soon</span><p className="text-xs font-bold text-[#7324B7] mt-2">Apply →</p></Link>
-          <Link href="/darshan" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#FF6A00] transition"><div className="w-11 h-11 rounded-xl bg-[#FFF1E6] flex items-center justify-center text-2xl">🛕</div><p className="font-bold mt-3">Darshan</p><p className="text-xs text-gray-500 mt-1">Tirupati, Shirdi, Varanasi - Temple darshan booking</p><p className="text-xs font-bold text-[#FF6A00] mt-3">Book Darshan →</p></Link>
-          <Link href="/airport-services" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-blue-500 transition"><div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">🛫</div><p className="font-bold mt-3">Airport Services</p><p className="text-xs text-gray-500 mt-1">Meet & assist, lounge, porter & wheelchair</p><span className="inline-block text-[10px] bg-[#FFF1E6] text-[#FF6A00] px-2 py-0.5 rounded-full font-semibold mt-2">Coming Soon</span><p className="text-xs font-bold text-blue-600 mt-2">View →</p></Link>
-          <Link href="/train-services" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">🚆</div><p className="font-bold mt-3">Train Services</p><p className="text-xs text-gray-500 mt-1">IRCTC train booking, PNR status & food order</p><p className="text-xs font-bold text-[#7324B7] mt-3">Book Train →</p></Link>
+          <Link href="/holidays" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#FF6A00] transition"><div className="w-11 h-11 rounded-xl bg-[#FFF1E6] flex items-center justify-center text-2xl">ðŸ–ï¸</div><p className="font-bold mt-3">Holidays <span className="bg-[#FFC107] text-[10px] px-2 py-0.5 rounded ml-1">HOT</span></p><p className="text-xs text-gray-500 mt-1">Curated holiday packages - Dubai, Georgia, Bali</p><p className="text-xs font-bold text-[#FF6A00] mt-3">Explore â†’</p></Link>
+          <Link href="/tour-guide" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">ðŸ§­</div><p className="font-bold mt-3">Tour Guide</p><p className="text-xs text-gray-500 mt-1">Local expert guides - Language, history & hidden spots</p><p className="text-xs font-bold text-[#7324B7] mt-3">Find Guide â†’</p></Link>
+          <Link href="/flight-tracker" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-blue-500 transition"><div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">âœˆï¸</div><p className="font-bold mt-3">Flight Tracker</p><p className="text-xs text-gray-500 mt-1">Live flight status - Delay, gate, arrival in real-time</p><p className="text-xs font-bold text-blue-600 mt-3">Track Now â†’</p></Link>
+          <Link href="/incredible-india" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-green-600 transition"><div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center text-2xl">ðŸ‡®ðŸ‡³</div><p className="font-bold mt-3">Incredible India</p><p className="text-xs text-gray-500 mt-1">Taj Mahal, Kerala, Jaipur - India tour packages</p><p className="text-xs font-bold text-green-600 mt-3">Discover â†’</p></Link>
+          <Link href="/visa" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">ðŸ“‹</div><p className="font-bold mt-3">Visa</p><p className="text-xs text-gray-500 mt-1">Tourist, visit & work visa - Fast processing</p><span className="inline-block text-[10px] bg-[#FFF1E6] text-[#FF6A00] px-2 py-0.5 rounded-full font-semibold mt-2">Coming Soon</span><p className="text-xs font-bold text-[#7324B7] mt-2">Apply â†’</p></Link>
+          <Link href="/darshan" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#FF6A00] transition"><div className="w-11 h-11 rounded-xl bg-[#FFF1E6] flex items-center justify-center text-2xl">ðŸ›•</div><p className="font-bold mt-3">Darshan</p><p className="text-xs text-gray-500 mt-1">Tirupati, Shirdi, Varanasi - Temple darshan booking</p><p className="text-xs font-bold text-[#FF6A00] mt-3">Book Darshan â†’</p></Link>
+          <Link href="/airport-services" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-blue-500 transition"><div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">ðŸ›«</div><p className="font-bold mt-3">Airport Services</p><p className="text-xs text-gray-500 mt-1">Meet & assist, lounge, porter & wheelchair</p><span className="inline-block text-[10px] bg-[#FFF1E6] text-[#FF6A00] px-2 py-0.5 rounded-full font-semibold mt-2">Coming Soon</span><p className="text-xs font-bold text-blue-600 mt-2">View â†’</p></Link>
+          <Link href="/train-services" className="bg-white p-5 rounded-2xl border shadow-sm hover:shadow-lg hover:border-[#7324B7] transition"><div className="w-11 h-11 rounded-xl bg-[#F3E8FF] flex items-center justify-center text-2xl">ðŸš†</div><p className="font-bold mt-3">Train Services</p><p className="text-xs text-gray-500 mt-1">IRCTC train booking, PNR status & food order</p><p className="text-xs font-bold text-[#7324B7] mt-3">Book Train â†’</p></Link>
         </div>
       </section>
       <section className="max-w-7xl mx-auto px-6 pb-12 bg-white">
         <div className="flex items-end justify-between">
           <div><h2 className="text-2xl md:text-3xl font-extrabold">Popular Destinations</h2><p className="text-sm text-gray-500 mt-1">Most booked by our travellers - Book early, save more!</p></div>
-          <a href="/flights" className="hidden md:block text-sm font-bold text-[#FF6A00]">View All →</a>
+          <a href="/flights" className="hidden md:block text-sm font-bold text-[#FF6A00]">View All â†’</a>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
           {destinations.map((d) => (
@@ -197,17 +196,17 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-6 py-12 pb-16 bg-[#F5F5F5] rounded-3xl my-6">
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="w-full md:w-[55%] text-center md:text-left order-1">
-            <span className="bg-[#FF6A00] text-white text-xs font-bold px-4 py-1.5 rounded-full">🚀 NEW LAUNCH - COMING SOON</span>
+            <span className="bg-[#FF6A00] text-white text-xs font-bold px-4 py-1.5 rounded-full">ðŸš€ NEW LAUNCH - COMING SOON</span>
             <h2 className="text-[28px] md:text-[36px] font-extrabold leading-tight mt-4">SravsGo - Built for you,<br/>by <span className="text-[#FF6A00]">us.</span></h2>
             <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 mt-5 text-sm font-medium">
-              <span>✓ App-only deals</span>
-              <span>✓ All your trips in one place</span>
-              <span>✓ Safe, secure bookings</span>
+              <span>âœ“ App-only deals</span>
+              <span>âœ“ All your trips in one place</span>
+              <span>âœ“ Safe, secure bookings</span>
             </div>
             <p className="text-sm text-gray-500 mt-4">We are a new startup - Built with love for travellers. Be the first to try SravsGo - Flights, Hotels & Holidays in one app.</p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start mt-6">
-              <a href="https://wa.me/96566124699?text=Hi SravsGo! Notify me when App launches!" className="bg-[#25D366] text-white px-6 py-3 rounded-full font-bold text-sm shadow-lg hover:scale-105 transition">📱 Notify Me On WhatsApp</a>
-              <a href="/flights" className="bg-black text-white px-6 py-3 rounded-full font-bold text-sm hover:scale-105 transition">Book On Website →</a>
+              <a href="https://wa.me/96566124699?text=Hi SravsGo! Notify me when App launches!" className="bg-[#25D366] text-white px-6 py-3 rounded-full font-bold text-sm shadow-lg hover:scale-105 transition">ðŸ“± Notify Me On WhatsApp</a>
+              <a href="/flights" className="bg-black text-white px-6 py-3 rounded-full font-bold text-sm hover:scale-105 transition">Book On Website â†’</a>
             </div>
             <p className="text-xs text-gray-400 mt-3">* App Store & Google Play links coming soon after launch</p>
           </div>
@@ -216,26 +215,26 @@ export default function HomePage() {
               <div className="h-[58%] bg-cover bg-center relative p-4" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
                 <div className="flex justify-center"><img src="/logo.png" alt="SravsGo" loading="lazy" decoding="async" className="h-14 w-auto object-contain drop-shadow-lg" /></div>
                 <div className="flex gap-2 mt-5">
-                  <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">✈️</p><p className="text-[11px] font-bold">Flights</p></div>
-                  <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">🏨</p><p className="text-[11px] font-bold">Hotels</p></div>
+                  <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">âœˆï¸</p><p className="text-[11px] font-bold">Flights</p></div>
+                  <div className="bg-white rounded-xl px-3 py-3 flex-1 text-center shadow"><p className="text-xl">ðŸ¨</p><p className="text-[11px] font-bold">Hotels</p></div>
                 </div>
                 <div className="bg-white rounded-xl p-3 mt-3 shadow flex items-center justify-between">
-                  <div><p className="text-[10px] text-gray-400">From - To</p><p className="text-xs font-bold">KWI → HYD</p></div>
+                  <div><p className="text-[10px] text-gray-400">From - To</p><p className="text-xs font-bold">KWI â†’ HYD</p></div>
                   <span className="bg-[#FF6A00] text-white text-[10px] px-3 py-1.5 rounded-full font-bold">Search</span>
                 </div>
               </div>
               <div className="p-4 bg-white">
                 <p className="text-sm font-bold">Explore destinations</p>
                 <div className="grid grid-cols-3 gap-2 mt-3">
-                  <div className="rounded-lg bg-[#FFF1E6] h-20 flex flex-col items-center justify-center"><span className="text-xl">🏖️</span><span className="text-[10px] font-bold">Dubai</span></div>
-                  <div className="rounded-lg bg-[#F3E8FF] h-20 flex flex-col items-center justify-center"><span className="text-xl">🛕</span><span className="text-[10px] font-bold">India</span></div>
-                  <div className="rounded-lg bg-blue-50 h-20 flex flex-col items-center justify-center"><span className="text-xl">🇬🇪</span><span className="text-[10px] font-bold">Georgia</span></div>
+                  <div className="rounded-lg bg-[#FFF1E6] h-20 flex flex-col items-center justify-center"><span className="text-xl">ðŸ–ï¸</span><span className="text-[10px] font-bold">Dubai</span></div>
+                  <div className="rounded-lg bg-[#F3E8FF] h-20 flex flex-col items-center justify-center"><span className="text-xl">ðŸ›•</span><span className="text-[10px] font-bold">India</span></div>
+                  <div className="rounded-lg bg-blue-50 h-20 flex flex-col items-center justify-center"><span className="text-xl">ðŸ‡¬ðŸ‡ª</span><span className="text-[10px] font-bold">Georgia</span></div>
                 </div>
-                <div className="bg-[#7324B7] text-white text-center text-[11px] font-bold py-2 rounded-full mt-4">Book Cheapest Flights →</div>
+                <div className="bg-[#7324B7] text-white text-center text-[11px] font-bold py-2 rounded-full mt-4">Book Cheapest Flights â†’</div>
               </div>
             </div>
             <img src="/mascot-1.png" alt="SravsGo Mascot" loading="lazy" decoding="async" className="absolute -bottom-6 -left-4 md:-left-8 w-32 md:w-40 h-auto drop-shadow-2xl z-10 mix-blend-multiply" />
-            <div className="absolute top-10 right-4 md:right-10 text-3xl">✈️</div>
+            <div className="absolute top-10 right-4 md:right-10 text-3xl">âœˆï¸</div>
           </div>
         </div>
       </section>
@@ -246,10 +245,10 @@ export default function HomePage() {
               <Link href="/"><img src="/logo.png" alt="SravsGo Logo" loading="lazy" decoding="async" className="h-16 w-auto object-contain" /></Link>
               <p className="text-sm text-gray-400 mt-3 leading-relaxed">SravsGo - Built for you, by us. Flights, Hotels, Holidays, Darshan, Visa & more - All in one place.</p>
               <div className="flex gap-3 mt-4">
-                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">📸</a>
-                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">▶️</a>
-                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">𝕏</a>
-                <a href="https://wa.me/96566124699" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#25D366] transition">💬</a>
+                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">ðŸ“¸</a>
+                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">â–¶ï¸</a>
+                <a href="#" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#FF6A00] transition">ð•</a>
+                <a href="https://wa.me/96566124699" className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#25D366] transition">ðŸ’¬</a>
               </div>
               <div className="flex gap-2 mt-5">
                 <span className="text-[10px] bg-white/10 px-2 py-1 rounded">UPI</span>
@@ -288,14 +287,14 @@ export default function HomePage() {
                 <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-white">Terms & Conditions</Link>
               </div>
-              <p className="text-sm text-gray-300 mt-4">📞 +91 98494 47845</p>
-              <p className="text-sm text-gray-300">📞 +91 70324 17695</p>
-              <p className="text-sm text-gray-300">📞 +965 6612 4699</p>
-              <p className="text-sm text-gray-300">✉️ support@sravsgo.info</p>
+              <p className="text-sm text-gray-300 mt-4">ðŸ“ž +91 98494 47845</p>
+              <p className="text-sm text-gray-300">ðŸ“ž +91 70324 17695</p>
+              <p className="text-sm text-gray-300">ðŸ“ž +965 6612 4699</p>
+              <p className="text-sm text-gray-300">âœ‰ï¸ support@sravsgo.info</p>
             </div>
           </div>
           <div className="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-            <p>© 2026 SravsGo. All rights reserved. Made with ❤️ in India.</p>
+            <p>Â© 2026 SravsGo. All rights reserved. Made with â¤ï¸ in India.</p>
           </div>
         </div>
       </footer>
