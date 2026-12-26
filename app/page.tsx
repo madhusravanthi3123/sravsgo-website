@@ -48,9 +48,8 @@ export default function HomePage() {
     </div>
   );
 
-  // WEGO DROPDOWN - City + Airport Rows - Light Purple First Item
+  // WEGO DROPDOWN - City + Airport Rows - Light Purple First Item - BIG WIDTH
   const renderAirportDropdown = (list: Airport[], onSelect: (v: string) => void, onClose: () => void) => {
-    // Build City + Airport rows like Wego - For each airport, City row + Airport row
     const rows: { key: string; title: string; sub: string; tag: string; isCity: boolean; value: string }[] = [];
     list.forEach((a) => {
       rows.push({ key: `city-${a.code}`, title: `${a.city} (${a.code})`, sub: a.country, tag: "City", isCity: true, value: `${a.city} (${a.code})` });
@@ -58,12 +57,12 @@ export default function HomePage() {
       rows.push({ key: `airport-${a.code}`, title: `${airportName} (${a.code})`, sub: `${a.city}, ${a.country}`, tag: "Airport", isCity: false, value: `${a.city} (${a.code})` });
     });
     return (
-      <div className="absolute left-0 right-0 top-full bg-white border rounded-2xl shadow-2xl z-50 max-h-[400px] overflow-auto mt-2">
+      <div className="absolute left-0 top-full w-[min(420px,90vw)] bg-white border rounded-2xl shadow-2xl z-50 max-h-[400px] overflow-auto mt-2">
         {rows.map((r, idx) => (
           <div key={r.key} onMouseDown={() => { onSelect(r.value); onClose(); }} className={`p-3 px-4 cursor-pointer border-b flex items-center justify-between gap-3 hover:bg-[#F3E8FF] ${idx === 0 ? "bg-[#F3E8FF]" : "bg-white"}`}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <span className="w-9 h-9 rounded-full flex items-center justify-center text-base shrink-0" style={{ backgroundColor: idx === 0 ? "#E9D5FF" : "#F3E8FF" }}>{r.isCity ? "📍" : "✈️"}</span>
-              <div><b className="text-[15px] text-black">{r.title}</b><br /><small className="text-gray-500 text-[12px]">{r.sub}</small></div>
+              <div className="min-w-0"><b className="text-[15px] text-black whitespace-nowrap">{r.title}</b><br /><small className="text-gray-500 text-[12px] whitespace-nowrap">{r.sub}</small></div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-[11px] font-semibold text-gray-500 border rounded-full px-2 py-0.5 bg-gray-50">{r.tag}</span>
@@ -87,6 +86,7 @@ export default function HomePage() {
     { code: "SV", name: "Saudia Airlines" },
     { code: "SQ", name: "Singapore Airlines" },
     { code: "TK", name: "Turkish Airlines" },
+{ code: "GF", name: "Gulf Air" },
   ];
 
   const destinations = [
@@ -133,7 +133,6 @@ export default function HomePage() {
               ))}
             </div>
             <div className="grid md:grid-cols-2 gap-3 mt-5 overflow-visible">
-              {/* FROM / TO - WEGO BIG DROPDOWN - overflow-visible - X Clear Button */}
               <div className="flex border rounded-xl relative overflow-visible">
                 <div className="flex-1 p-3 relative">
                   <p className="text-[11px] text-gray-500">From</p>
