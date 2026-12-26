@@ -100,7 +100,8 @@ export async function searchAirports(query: string): Promise<Airport[]> {
     );
     const data = await res.json();
     if (!Array.isArray(data)) return [];
-    return data.map(mapRow).filter((a) => a.code.length === 3);
+    const mapped = data.map(mapRow).filter((a) => a.code.length === 3);
+return filterLocal(mapped, q);
   } catch {
     return [];
   }
